@@ -77,7 +77,7 @@ Nos commits que tocam as quatro garantias, o corpo registra a alternativa descar
 
 API e banco na AWS (D38, operação em `docs/deploy-aws.md`); o front segue na Vercel por decisão, não por pendência. O Render fica como reserva: não alterar `render.yaml`.
 
-- `infra/`: Terraform, região `us-east-1`. Estado local em `infra/terraform.tfstate`, fora do Git. Recurso criado pelo Terraform só se altera pelo Terraform; mudança pelo console é desfeita no próximo `apply`.
+- `infra/`: Terraform, região `us-east-1`. Estado no S3 com trava (`infra/bootstrap/` cria o bucket). Recurso criado pelo Terraform só se altera pelo Terraform; mudança pelo console é desfeita no próximo `apply`.
 - `deploy/`: compose de produção (API atrás do Caddy, banco no RDS). Só o Caddy publica porta; é isso que torna `TRUST_PROXY=true` seguro.
 - Segredos no SSM Parameter Store sob `/cinerini/*`. Nunca no repositório nem no estado do Terraform: senha do banco entra por recurso `ephemeral` e atributo write-only.
 - Deploy pelo GitHub Actions via OIDC. Nenhuma chave de acesso de longa duração.
