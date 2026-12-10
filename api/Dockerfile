@@ -4,7 +4,7 @@
 # wheel para glibc, não para musl. Em Alpine o pip cairia para compilar o
 # driver do zero, exigindo toolchain e cabeçalhos do libpq: minutos de build
 # e uma dependência de sistema a mais para manter.
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 # Sem .pyc e sem buffer na saída: em contêiner o log é a única janela, e
 # saída presa em buffer chega tarde ou não chega.
